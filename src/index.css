@@ -1,22 +1,328 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  --radius: 0.5rem;
+
+  /* Neon cyan primary */
+  --primary: oklch(0.82 0.20 195);
+  --primary-foreground: oklch(0.08 0.02 260);
+
+  /* Dark cyberpunk background */
+  --background: oklch(0.07 0.02 265);
+  --foreground: oklch(0.93 0.01 250);
+
+  --card: oklch(0.11 0.025 265);
+  --card-foreground: oklch(0.93 0.01 250);
+  --popover: oklch(0.11 0.025 265);
+  --popover-foreground: oklch(0.93 0.01 250);
+
+  --secondary: oklch(0.16 0.03 265);
+  --secondary-foreground: oklch(0.85 0.01 250);
+
+  --muted: oklch(0.16 0.03 265);
+  --muted-foreground: oklch(0.58 0.02 250);
+
+  --accent: oklch(0.20 0.04 265);
+  --accent-foreground: oklch(0.93 0.01 250);
+
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.22 0.04 265);
+  --input: oklch(0.18 0.04 265);
+  --ring: oklch(0.82 0.20 195);
+
+  /* Charts: cyan, magenta, green, yellow, orange */
+  --chart-1: oklch(0.82 0.20 195);
+  --chart-2: oklch(0.68 0.28 330);
+  --chart-3: oklch(0.78 0.22 145);
+  --chart-4: oklch(0.86 0.18 85);
+  --chart-5: oklch(0.65 0.25 25);
+
+  /* Sidebar */
+  --sidebar: oklch(0.09 0.02 265);
+  --sidebar-foreground: oklch(0.85 0.01 250);
+  --sidebar-primary: oklch(0.82 0.20 195);
+  --sidebar-primary-foreground: oklch(0.08 0.02 260);
+  --sidebar-accent: oklch(0.16 0.03 265);
+  --sidebar-accent-foreground: oklch(0.93 0.01 250);
+  --sidebar-border: oklch(0.22 0.04 265);
+  --sidebar-ring: oklch(0.82 0.20 195);
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
+.dark {
+  --primary: oklch(0.82 0.20 195);
+  --primary-foreground: oklch(0.08 0.02 260);
+  --background: oklch(0.07 0.02 265);
+  --foreground: oklch(0.93 0.01 250);
+  --card: oklch(0.11 0.025 265);
+  --card-foreground: oklch(0.93 0.01 250);
+  --popover: oklch(0.11 0.025 265);
+  --popover-foreground: oklch(0.93 0.01 250);
+  --secondary: oklch(0.16 0.03 265);
+  --secondary-foreground: oklch(0.85 0.01 250);
+  --muted: oklch(0.16 0.03 265);
+  --muted-foreground: oklch(0.58 0.02 250);
+  --accent: oklch(0.20 0.04 265);
+  --accent-foreground: oklch(0.93 0.01 250);
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.22 0.04 265);
+  --input: oklch(0.18 0.04 265);
+  --ring: oklch(0.82 0.20 195);
+  --chart-1: oklch(0.82 0.20 195);
+  --chart-2: oklch(0.68 0.28 330);
+  --chart-3: oklch(0.78 0.22 145);
+  --chart-4: oklch(0.86 0.18 85);
+  --chart-5: oklch(0.65 0.25 25);
+  --sidebar: oklch(0.09 0.02 265);
+  --sidebar-foreground: oklch(0.85 0.01 250);
+  --sidebar-primary: oklch(0.82 0.20 195);
+  --sidebar-primary-foreground: oklch(0.08 0.02 260);
+  --sidebar-accent: oklch(0.16 0.03 265);
+  --sidebar-accent-foreground: oklch(0.93 0.01 250);
+  --sidebar-border: oklch(0.22 0.04 265);
+  --sidebar-ring: oklch(0.82 0.20 195);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "JetBrains Mono", "Inter", monospace;
+  }
+  h1, h2, h3, .font-orbitron {
+    font-family: "Orbitron", sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .container { padding-left: 2rem; padding-right: 2rem; max-width: 1440px; }
+  }
+
+  /* ── Cyberpunk Card ── */
+  .cyberpunk-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    border: 1px solid oklch(0.82 0.20 195 / 25%);
+    background: oklch(0.11 0.025 265 / 90%);
+    backdrop-filter: blur(8px);
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .cyberpunk-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.82 0.20 195 / 60%), transparent);
+  }
+  .cyberpunk-card:hover {
+    border-color: oklch(0.82 0.20 195 / 55%);
+    box-shadow: 0 0 20px oklch(0.82 0.20 195 / 15%), 0 0 40px oklch(0.82 0.20 195 / 8%);
+  }
+
+  /* ── Cyberpunk Button ── */
+  .cyberpunk-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.25rem;
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: oklch(0.07 0.02 265);
+    background: linear-gradient(135deg, oklch(0.82 0.20 195), oklch(0.68 0.28 330));
+    border-radius: 0.375rem;
+    border: none;
+    transition: all 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    overflow: hidden;
+  }
+  .cyberpunk-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, oklch(0.82 0.20 195 / 0%), oklch(1 0 0 / 15%));
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+  .cyberpunk-button:hover {
+    box-shadow: 0 0 20px oklch(0.82 0.20 195 / 50%), 0 0 40px oklch(0.82 0.20 195 / 25%);
+    transform: translateY(-1px);
+  }
+  .cyberpunk-button:hover::before { opacity: 1; }
+  .cyberpunk-button:active { transform: scale(0.97); }
+
+  /* ── Cyberpunk Input ── */
+  .cyberpunk-input {
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid oklch(0.82 0.20 195 / 30%);
+    background: oklch(0.09 0.02 265 / 80%);
+    padding: 0.5rem 0.875rem;
+    color: oklch(0.93 0.01 250);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.875rem;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+    outline: none;
+  }
+  .cyberpunk-input::placeholder { color: oklch(0.50 0.02 250); }
+  .cyberpunk-input:focus {
+    border-color: oklch(0.82 0.20 195 / 70%);
+    box-shadow: 0 0 0 2px oklch(0.82 0.20 195 / 20%), 0 0 12px oklch(0.82 0.20 195 / 15%);
+  }
+
+  /* ── Neon Glow Utilities ── */
+  .neon-glow {
+    box-shadow: 0 0 8px oklch(0.82 0.20 195 / 40%), 0 0 24px oklch(0.82 0.20 195 / 15%);
+  }
+  .neon-glow-magenta {
+    box-shadow: 0 0 8px oklch(0.68 0.28 330 / 40%), 0 0 24px oklch(0.68 0.28 330 / 15%);
+  }
+  .neon-glow-green {
+    box-shadow: 0 0 8px oklch(0.78 0.22 145 / 40%), 0 0 24px oklch(0.78 0.22 145 / 15%);
+  }
+  .neon-text {
+    text-shadow: 0 0 12px oklch(0.82 0.20 195 / 60%);
+  }
+  .neon-text-magenta {
+    text-shadow: 0 0 12px oklch(0.68 0.28 330 / 60%);
+  }
+
+  /* ── Cyber Grid Background ── */
+  .cyber-grid {
+    background-image:
+      linear-gradient(oklch(0.22 0.04 265 / 40%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.22 0.04 265 / 40%) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ── Scan Lines ── */
+  .scan-lines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      oklch(0 0 0 / 4%) 2px, oklch(0 0 0 / 4%) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* ── Text Gradient ── */
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, oklch(0.82 0.20 195), oklch(0.68 0.28 330));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Price Colors ── */
+  .price-up { color: oklch(0.78 0.22 145); }
+  .price-down { color: oklch(0.65 0.25 25); }
+  .price-neutral { color: oklch(0.58 0.02 250); }
+}
+
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 15px oklch(0.82 0.20 195 / 40%); }
+    50% { box-shadow: 0 0 35px oklch(0.82 0.20 195 / 70%), 0 0 60px oklch(0.82 0.20 195 / 30%); }
+  }
+
+  .animate-pulse-glow-magenta {
+    animation: pulse-glow-magenta 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes pulse-glow-magenta {
+    0%, 100% { box-shadow: 0 0 15px oklch(0.68 0.28 330 / 40%); }
+    50% { box-shadow: 0 0 35px oklch(0.68 0.28 330 / 70%), 0 0 60px oklch(0.68 0.28 330 / 30%); }
+  }
+
+  .animate-flicker {
+    animation: flicker 3s linear infinite;
+  }
+  @keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96% { opacity: 0.85; }
+    97% { opacity: 1; }
+    98% { opacity: 0.9; }
+    99% { opacity: 1; }
+  }
 }
